@@ -1,0 +1,71 @@
+/* Overlay (modal background) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 11, 14, 0.25);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal Box */
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  width: 750px;
+  padding: 26px 32px;
+  border-top: 5px solid #b57edc;
+  box-shadow: 0 10px 30px rgba(120, 80, 180, 0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #4b3a7a;
+  border-bottom: 1px solid #eee1ff;
+  padding-bottom: 10px;
+}
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #8a73c0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.close-btn:hover { color: #b57edc; }
+
+/* Steps progress bar */
+.steps {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+  color: #7a6bb3;
+  font-weight: 500;
+}
+.steps div {
+  flex: 1;
+  text-align: center;
+  padding: 6px 0;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+.steps .active {
+  background: linear-gradient(90deg, #b57edc, #cba8ff);
+  color: white;
+  border: 1px solid #b57edc;
+}
+
+/* Actions (buttons at bottom) */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}

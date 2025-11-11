@@ -1,0 +1,9 @@
+/* Smooth slide animation */
+aside {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Fix for icon alignment */
+.material-icons {
+  font-size: 1.5rem; /* same as h-6 w-6 */
+}

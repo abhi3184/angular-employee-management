@@ -1,0 +1,25 @@
+<header class="flex items-center justify-between h-16 px-4 bg-white shadow-sm sticky top-0 z-20">
+  <!-- Left section: menu + title -->
+  <div class="flex items-center gap-3">
+    <button (click)="toggle.emit()" class="p-2 rounded-md hover:bg-gray-100">
+      <svg class="w-6 h-6 text-gray-700" viewBox="0 0 24 24" stroke="currentColor" fill="none">
+        <path d="M3 12h18M3 6h18M3 18h18" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </button>
+    <h1 class="text-lg font-semibold text-gray-800" style="font-size: 18px;
+    margin-top: 9px;">Admin Dashboard</h1>
+  </div>
+
+  <!-- Right section: user info -->
+  <div class="flex items-center gap-4">
+    <div class="hidden md:flex items-center gap-3">
+      <div class="text-sm text-right">
+        <div class="font-medium text-gray-800">Admin User</div>
+        <div class="text-xs text-slate-500">admincompany.com</div>
+      </div>
+      <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-semibold">
+        A
+      </div>
+    </div>
+  </div>
+</header>

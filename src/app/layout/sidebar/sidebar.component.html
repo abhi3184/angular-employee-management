@@ -1,0 +1,83 @@
+<aside
+  class="fixed md:static top-0 left-0 h-screen w-20 z-10 bg-white border-r shadow-md transform transition-transform duration-300"
+ style="overflow: hidden;"
+>
+  <div class="flex flex-col h-full py-3 items-center" style="overflow: hidden;">
+    <!-- Logo -->
+    <div class="flex flex-col items-center mb-4">
+      <span class="font-bold text-lg">Logo</span>
+    </div>
+
+    <!-- Main Tabs -->
+    <div class="flex flex-col items-center gap-1">
+      <ng-container *ngFor="let tab of mainTabs">
+        <button
+          (click)="navigateTo(tab.path)"
+          class="flex flex-col items-center gap-1 w-full py-1.5 transition-all"
+        >
+          <div
+            class="h-10 w-10 flex items-center justify-center rounded-xl transition-all"
+            [ngClass]="
+              isActive(tab.path)
+                ? 'bg-purple-700 shadow-md'
+                : 'hover:bg-purple-100 hover:shadow'
+            "
+          >
+            <span
+              class="material-icons h-6 w-6"
+              [ngClass]="isActive(tab.path) ? 'text-white' : 'text-gray-500'"
+            >
+              {{ tab.icon }}
+            </span>
+          </div>
+          <span
+            class="text-[10px]"
+            [ngClass]="
+              isActive(tab.path)
+                ? 'font-bold text-gray-800'
+                : 'font-medium text-gray-500'
+            "
+          >
+            {{ tab.label }}
+          </span>
+        </button>
+      </ng-container>
+    </div>
+
+    <!-- Bottom Reports Tab -->
+    <div class="flex flex-col items-center gap-3 mt-auto mb-4">
+      <button
+        (click)="navigateTo(reportTab.path)"
+        class="flex flex-col items-center gap-1 w-full py-1.5 transition-all"
+      >
+        <div
+          class="h-10 w-10 flex items-center justify-center rounded-xl transition-all"
+          [ngClass]="
+            isActive(reportTab.path)
+              ? 'bg-purple-600 shadow-md'
+              : 'hover:bg-purple-100 hover:shadow'
+          "
+        >
+          <span
+            class="material-icons h-6 w-6"
+            [ngClass]="
+              isActive(reportTab.path) ? 'text-white' : 'text-gray-500'
+            "
+          >
+            {{ reportTab.icon }}
+          </span>
+        </div>
+        <span
+          class="text-[10px]"
+          [ngClass]="
+            isActive(reportTab.path)
+              ? 'font-bold text-gray-800'
+              : 'font-medium text-gray-500'
+          "
+        >
+          {{ reportTab.label }}
+        </span>
+      </button>
+    </div>
+  </div>
+</aside>

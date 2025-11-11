@@ -1,0 +1,83 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(80, 60, 130, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.confirm-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 380px;
+  padding: 24px 28px;
+  box-shadow: 0 10px 25px rgba(120, 80, 180, 0.25);
+  border-top: 4px solid #b57edc;
+  transform-origin: center;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #4b3a7a;
+  border-bottom: 1px solid #eee1ff;
+  padding-bottom: 10px;
+}
+
+.modal-body {
+  margin: 20px 0;
+  text-align: center;
+  color: #5a4b8a;
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-outline {
+  border: 1px solid #b57edc;
+  color: #5a458c;
+  background: #fff;
+}
+.btn-outline:hover {
+  background: #f3ebff;
+}
+
+.btn-danger {
+  background: linear-gradient(90deg, #e74c3c, #f07167);
+  color: white;
+  border: none;
+}
+.btn-danger:hover {
+  background: linear-gradient(90deg, #c0392b, #e55a4f);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #8a73c0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.close-btn:hover { color: #b57edc; }

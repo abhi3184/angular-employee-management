@@ -1,0 +1,28 @@
+<div class="fancy-dropdown relative">
+  <!-- Trigger -->
+  <div
+    class="dropdown-trigger"
+    [class.open]="open"
+    (click)="toggle()"
+  >
+    <span class="selected-text">
+      {{ selectedLabel || placeholder }}
+    </span>
+    <span class="arrow" [class.rotate]="open">▼</span>
+  </div>
+
+  <!-- Dropdown Menu -->
+  <ul
+    *ngIf="open"
+    [@dropdown]
+    class="dropdown-list"
+  >
+    <li
+      *ngFor="let opt of options"
+      (click)="selectOption(opt)"
+      [class.active]="(isObject ? opt.id : opt) === value"
+    >
+      {{ isObject ? opt.value : opt }}
+    </li>
+  </ul>
+</div>

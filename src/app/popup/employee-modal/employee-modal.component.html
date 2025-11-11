@@ -1,0 +1,179 @@
+<div class="overlay" (click)="close()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ data?.employee ? 'Edit Employee' : 'Add Employee' }}</h2>
+      <button class="close-btn" (click)="close()">×</button>
+    </div>
+
+    <div class="steps">
+      <div [class.active]="step === 1">1. Basic Info</div>
+      <div [class.active]="step === 2">2. Education</div>
+      <div [class.active]="step === 3">3. Address</div>
+    </div>
+
+    <form [formGroup]="form" class="form">
+      <div class="step-container">
+        <ng-container [ngSwitch]="step">
+
+          <!-- STEP 1 -->
+          <div *ngSwitchCase="1" class="grid grid-step1">
+
+            <div class="field">
+              <label>First Name</label>
+              <input formControlName="firstName" placeholder="Enter first name" />
+              <small class="error" *ngIf="getErrorMessage('firstName')">{{ getErrorMessage('firstName') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Last Name</label>
+              <input formControlName="lastName" placeholder="Enter last name" />
+              <small class="error" *ngIf="getErrorMessage('lastName')">{{ getErrorMessage('lastName') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Email</label>
+              <input formControlName="email" type="email" placeholder="example@email.com" />
+              <small class="error" *ngIf="getErrorMessage('email')">{{ getErrorMessage('email') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Mobile</label>
+              <input formControlName="mobile" placeholder="Enter phone number" />
+              <small class="error" *ngIf="getErrorMessage('mobile')">{{ getErrorMessage('mobile') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Gender</label>
+              <app-fancy-dropdown [options]="gender" formControlName="gender"
+                placeholder="Select gender"></app-fancy-dropdown>
+              <small class="error" *ngIf="getErrorMessage('gender')">{{ getErrorMessage('gender') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Salary</label>
+              <input formControlName="salary" type="number" placeholder="Enter salary" />
+              <small class="error" *ngIf="getErrorMessage('salary')">{{ getErrorMessage('salary') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Department</label>
+              <input formControlName="department" placeholder="Enter department" />
+              <small class="error" *ngIf="getErrorMessage('department')">{{ getErrorMessage('department') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Role</label>
+              <app-fancy-dropdown [options]="roles" formControlName="role"
+                placeholder="Select role"></app-fancy-dropdown>
+              <small class="error" *ngIf="getErrorMessage('role')">{{ getErrorMessage('role') }}</small>
+            </div>
+
+            <div class="field" *ngIf="form.value.role == 'Employee'">
+              <label>Manager</label>
+              <app-fancy-dropdown [options]="managers" formControlName="managerId"
+                placeholder="Select manager"></app-fancy-dropdown>
+              <small class="error" *ngIf="getErrorMessage('managerId')">{{ getErrorMessage('managerId') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Shift</label>
+              <app-fancy-dropdown [options]="shift" formControlName="shift"
+                placeholder="Select shift"></app-fancy-dropdown>
+              <small class="error" *ngIf="getErrorMessage('shift')">{{ getErrorMessage('shift') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Date of Birth</label>
+              <input type="date" formControlName="dateOfBirth" />
+              <small class="error" *ngIf="getErrorMessage('dateOfBirth')">{{ getErrorMessage('dateOfBirth') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Date of Joining</label>
+              <input type="date" formControlName="dateOfJoining" />
+              <small class="error" *ngIf="getErrorMessage('dateOfJoining')">{{ getErrorMessage('dateOfJoining')
+                }}</small>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div *ngSwitchCase="2" class="grid grid-step2">
+            <div class="field">
+              <label>School Name</label>
+              <input formControlName="schoolName" placeholder="Enter your school name" />
+              <small class="error" *ngIf="getErrorMessage('schoolName')">{{ getErrorMessage('schoolName') }}</small>
+            </div>
+
+            <div class="field">
+              <label>University</label>
+              <input formControlName="university" placeholder="Enter your university name" />
+              <small class="error" *ngIf="getErrorMessage('university')">{{ getErrorMessage('university') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Degree</label>
+              <input formControlName="degree" placeholder="e.g. B.Sc, M.Tech, MBA" />
+              <small class="error" *ngIf="getErrorMessage('degree')">{{ getErrorMessage('degree') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Field of Study</label>
+              <input formControlName="fieldOfStudy" placeholder="e.g. Computer Science, Finance" />
+              <small class="error" *ngIf="getErrorMessage('fieldOfStudy')">{{ getErrorMessage('fieldOfStudy') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Passing Year</label>
+              <input formControlName="passingYear" type="number" placeholder="Enter year of passing (e.g. 2022)" />
+              <small class="error" *ngIf="getErrorMessage('passingYear')">{{ getErrorMessage('passingYear') }}</small>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div *ngSwitchCase="3" class="grid grid-step2">
+            <div class="field">
+              <label>Address</label>
+              <input formControlName="address" placeholder="Enter your full address" />
+              <small class="error" *ngIf="getErrorMessage('address')">{{ getErrorMessage('address') }}</small>
+            </div>
+
+            <div class="field">
+              <label>City</label>
+              <input formControlName="city" placeholder="Enter your city" />
+              <small class="error" *ngIf="getErrorMessage('city')">{{ getErrorMessage('city') }}</small>
+            </div>
+
+            <div class="field">
+              <label>State</label>
+              <input formControlName="state" placeholder="Enter your state" />
+              <small class="error" *ngIf="getErrorMessage('state')">{{ getErrorMessage('state') }}</small>
+            </div>
+
+            <div class="field">
+              <label>ZIP</label>
+              <input formControlName="zip" placeholder="Enter 5-digit ZIP code" />
+              <small class="error" *ngIf="getErrorMessage('zip')">{{ getErrorMessage('zip') }}</small>
+            </div>
+
+            <div class="field">
+              <label>Alt Phone</label>
+              <input formControlName="phoneAlt" placeholder="Enter alternate phone number" />
+              <small class="error" *ngIf="getErrorMessage('phoneAlt')">{{ getErrorMessage('phoneAlt') }}</small>
+            </div>
+          </div>
+
+
+        </ng-container>
+      </div>
+    </form>
+
+    <div class="actions">
+      <button class="btn-outline" *ngIf="step > 1" (click)="prevStep()">← Back</button>
+      <button class="btn-primary" *ngIf="step < 3" (click)="nextStep()">Next →</button>
+      <button class="btn-accent" *ngIf="step === 3" (click)="saveEmployee()">
+        <span *ngIf="!loading">Submit</span>
+        <div class="spinner" *ngIf="loading"></div>
+      </button>
+    </div>
+  </div>
+</div>
